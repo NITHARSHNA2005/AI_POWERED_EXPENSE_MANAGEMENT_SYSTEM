@@ -1,53 +1,72 @@
-# Elimai.ai Internship: Expense Management AI Tool
+# AI-Powered Expense Management System
 
-This is a production-grade backend system for processing vendor invoice PDFs and converting them into structured, accounting-ready JSON using FastAPI, Grok (xAI), and PyMuPDF.
+A production-grade backend system for processing vendor invoice PDFs and converting them into structured, accounting-ready JSON. Designed as a take-home assessment for the Elimai.ai Internship.
+
+## Overview
+This system acts as the core backend for an expense management platform (similar to Ramp). It accepts batch uploads of invoice PDFs, performs robust OCR using multimodal LLMs, extracts structured intelligence, and runs comprehensive India-specific tax, date, and duplicate validations. 
+
+### Key Features
+* **Concurrent Processing:** Built with FastAPI and `asyncio.gather` to handle multiple invoice uploads simultaneously.
+* **Intelligent Data Extraction:** Utilizes `grok-4.3` (xAI's multimodal model) to convert raw PyMuPDF images directly into strict Pydantic-validated JSON.
+* **Smart Classification:** Automatically classifies expenses into OpEx vs CapEx and maps them to intelligent ledger categories (e.g., IT Hardware, Travel, Telecom) using prioritized keyword matching.
+* **India-Specific Validations:** 
+  * Validates GST math logic (CGST, SGST, IGST vs Total Tax).
+  * Flags missing GSTINs/PANs on taxable invoices.
+  * Checks for stale invoices (older than 180 days) or future-dated anomalies.
+* **Idempotent Duplicate Detection:** Persists normalized invoice metadata using SQLite to prevent duplicate invoice processing.
+
+## Dataset & Testing (25+ Invoices)
+The `sample_invoices` directory contains a robust dataset of **over 25 real-world invoices** compiled from various sources, including real documents manually collected from **Scribd**. 
+
+The dataset is intentionally diverse to stress-test the OCR and validation logic:
+- **Formats:** Scanned images, digitally generated PDFs, and multi-page documents (e.g., 3-page Ola receipts).
+- **Tax Structures:** Invoices with CGST/SGST, IGST, and zero-tax invoices.
+- **Edge Cases:** Includes specifically gathered invoices that intentionally break math logic, miss GSTIN fields, or contain future/stale dates to prove the validation engine's accuracy.
+
+## AI Usage & Pinpointing
+As per the assessment guidelines, AI was primarily used for brainstorming the architecture and generating boilerplate code. 
+**Where AI was used specifically for coding:**
+- `services/extraction_service.py` & `services/ocr_service.py`: AI was utilized here to construct the strict structured JSON prompt schema and handle the API integration with the Grok LLM.
+- **Necessity:** Crafting a foolproof prompt that forces an LLM to output perfect, parsable JSON without markdown wrapping or hallucinations is a highly specific prompt engineering task. AI assistance was necessary to fine-tune this schema, structure the Pydantic models correctly for the prompt, and implement resilient fallback/retry logic when the model occasionally dropped fields.
 
 ## Setup & Installation
 
 ```bash
-git clone <repo>
+# 1. Clone repository
+git clone https://github.com/NITHARSHNA2005/AI_POWERED_EXPENSE_MANAGEMENT_SYSTEM.git
 cd expense_ai
-python -m venv venv
-source venv/bin/activate   # Windows: venv\\Scripts\\activate
+
+# 2. Setup Virtual Environment
+python3 -m venv venv
+source venv/bin/activate
+
+# 3. Install Dependencies
 pip install -r requirements.txt
 ```
 
 ## Environment Setup
-
-Create a `.env` file in the root of the project:
-```
+Create a `.env` file in the root directory and add your xAI API key:
+```env
 XAI_API_KEY=your_xai_api_key_here
 ```
-Get your Grok API key at: https://console.x.ai/
-
-*(Note: Ensure you are using a valid xAI API key, not a Groq key. Groq keys start with `gsk_` and will cause authentication errors if sent to the xAI API).*
+*(Note: Requires active billing credits on x.ai console to function)*
 
 ## Running the Server
-
 ```bash
 uvicorn main:app --reload --port 8000
 ```
 
-## Testing with Sample Invoices
+## Usage Example
+You can test the API using `curl`. Because the backend supports concurrent processing, you can pass multiple files at once.
 
 ```bash
-# Single invoice
 curl -X POST http://localhost:8000/process-invoices \
+  -F "files=@sample_invoices/99220401-FutureTech-Invoice.pdf" \
   -F "files=@sample_invoices/443274541-Amazon-Invoice-pdf.pdf"
-
-# Multiple invoices at once
-curl -X POST http://localhost:8000/process-invoices \
-  -F "files=@sample_invoices/443274541-Amazon-Invoice-pdf.pdf" \
-  -F "files=@sample_invoices/21_missing_gstin_edge.pdf" \
-  -F "files=@sample_invoices/22_future_dated_edge.pdf"
 ```
 
-## API Docs
-
-Visit `http://localhost:8000/docs` for the Swagger UI documentation.
-
-## AI Usage
-
-- **Grok Prompt Engineering**: AI was used to build robust extraction prompts for `grok-2-1212`, forcing the model to adhere strictly to the JSON schema and rules.
-- **OCR Implementation**: We use `grok-2-vision-1212` for multimodal OCR because it handles multi-page PDFs natively, interprets inconsistent Indian invoice layouts better than simple regex or traditional OCR tools, and natively integrates with our pipeline.
-- **Manual Implementation**: All data validation logic (tax computation checks, dates, GSTIN formatting), classification rules (OpEx vs CapEx mapping), and strict duplicate detection (SQLite) were written manually to ensure deterministic, rule-based execution.
+To run a batch test against all invoices in the dataset, use the provided script:
+```bash
+python test_all.py
+```
+This will generate an `all_results.json` file containing the validation outputs for all 25+ invoices.

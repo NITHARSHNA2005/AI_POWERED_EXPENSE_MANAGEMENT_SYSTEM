@@ -3,7 +3,7 @@ import requests
 import json
 
 url = "http://localhost:8000/process-invoices"
-folder = "/Users/nitharshna/Desktop/elamiai/expense_ai/sample_invoices"
+folder = "sample_invoices"
 
 files = []
 for file in os.listdir(folder):

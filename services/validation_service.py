@@ -6,39 +6,51 @@ def check_gst_mismatch(data: Dict[str, Any]) -> Dict[str, Any]:
     mismatches = []
     has_mismatch = False
     
-    line_items = data.get("line_items") or []
-    computed_sum = 0.0
+    # CHECK 1: Overall total mismatch (taxable + all taxes = grand total)
+    subtotal = data.get("subtotal") or 0.0
+    total_cgst = data.get("total_cgst") or 0.0
+    total_sgst = data.get("total_sgst") or 0.0
+    total_igst = data.get("total_igst") or 0.0
+    grand_total = data.get("grand_total") or 0.0
     
+    if subtotal > 0 and grand_total > 0:
+        expected_total = subtotal + total_cgst + total_sgst + total_igst
+        if abs(expected_total - grand_total) > 2.0:  # ±2 tolerance for rounding
+            mismatches.append(
+                f"Overall mismatch: expected ₹{expected_total:.2f} but found ₹{grand_total:.2f} (delta ₹{abs(expected_total - grand_total):.2f})"
+            )
+            has_mismatch = True
+    
+    # CHECK 2: Line-item level GST math (with ±2 tolerance for rounding/discounts)
+    line_items = data.get("line_items") or []
     for idx, item in enumerate(line_items):
         taxable = item.get("taxable_amount") or 0.0
+        if taxable == 0:
+            continue  # Skip lines with no taxable amount
         
-        # CGST
+        # CGST check
         cgst_rate = item.get("cgst_rate") or 0.0
         cgst_amt = item.get("cgst_amount") or 0.0
-        if abs(taxable * (cgst_rate / 100.0) - cgst_amt) > 1.0:
-            mismatches.append(f"Line {idx+1}: CGST mismatch")
+        expected_cgst = taxable * (cgst_rate / 100.0)
+        if abs(expected_cgst - cgst_amt) > 2.0:
+            mismatches.append(f"Line {idx+1}: CGST expected ₹{expected_cgst:.2f}, found ₹{cgst_amt:.2f}")
             has_mismatch = True
             
-        # SGST
+        # SGST check
         sgst_rate = item.get("sgst_rate") or 0.0
         sgst_amt = item.get("sgst_amount") or 0.0
-        if abs(taxable * (sgst_rate / 100.0) - sgst_amt) > 1.0:
-            mismatches.append(f"Line {idx+1}: SGST mismatch")
+        expected_sgst = taxable * (sgst_rate / 100.0)
+        if abs(expected_sgst - sgst_amt) > 2.0:
+            mismatches.append(f"Line {idx+1}: SGST expected ₹{expected_sgst:.2f}, found ₹{sgst_amt:.2f}")
             has_mismatch = True
             
-        # IGST
+        # IGST check
         igst_rate = item.get("igst_rate") or 0.0
         igst_amt = item.get("igst_amount") or 0.0
-        if abs(taxable * (igst_rate / 100.0) - igst_amt) > 1.0:
-            mismatches.append(f"Line {idx+1}: IGST mismatch")
+        expected_igst = taxable * (igst_rate / 100.0)
+        if abs(expected_igst - igst_amt) > 2.0:
+            mismatches.append(f"Line {idx+1}: IGST expected ₹{expected_igst:.2f}, found ₹{igst_amt:.2f}")
             has_mismatch = True
-            
-        computed_sum += item.get("total") or 0.0
-        
-    grand_total = data.get("grand_total") or 0.0
-    if line_items and abs(computed_sum - grand_total) > 2.0:
-        mismatches.append("Sum of line items total mismatches grand total")
-        has_mismatch = True
 
     return {
         "gst_mismatch": has_mismatch,
@@ -70,7 +82,7 @@ def check_date_anomalies(data: Dict[str, Any]) -> Dict[str, bool]:
             inv_date = datetime.strptime(invoice_date_str, "%Y-%m-%d")
             if inv_date > today:
                 res["future_dated"] = True
-            if inv_date < today - timedelta(days=365):
+            if inv_date < today - timedelta(days=180):
                 res["stale_invoice"] = True
         except ValueError:
             pass
