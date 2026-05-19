@@ -24,7 +24,7 @@ Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title="Elimai Expense AI", version="1.0.0")
 
-# Enable CORS for all origins (for testing)
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],

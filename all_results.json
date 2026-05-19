@@ -5,20 +5,20 @@
       "filename": "99420601-QuickBuy-Invoice.pdf",
       "status": "success",
       "data": {
-        "vendor_name": "QuickBuy Traders Pvt Ltd",
-        "vendor_address": "456 Commerce Avenue, Bangalore - 560001",
-        "vendor_gstin": "29AAQPB1234X1Z5",
-        "vendor_pan": "AAQPB1234X",
-        "invoice_number": "INV-BROKEN-001",
+        "vendor_name": "SwiftTrade Commerce Pvt Ltd",
+        "vendor_address": "456, Rajaji Street, Bengaluru - 560001, Karnataka",
+        "vendor_gstin": "29AAQPS1234X1Z5",
+        "vendor_pan": "AAQPS1234X",
+        "invoice_number": "INV-STC-2025-0061",
         "invoice_date": "2025-04-15",
         "due_date": "2025-05-15",
         "place_of_supply": "Karnataka",
-        "buyer_name": null,
-        "buyer_gstin": null,
+        "buyer_name": "Apex Manufacturing Industries",
+        "buyer_gstin": "33AABCA9012P1Z6",
         "line_items": [
           {
-            "description": "Office Supplies",
-            "hsn_sac_code": null,
+            "description": "Office Supplies & Equipment",
+            "hsn_sac_code": "820900",
             "quantity": 1.0,
             "unit_price": 10000.0,
             "taxable_amount": 10000.0,
@@ -41,9 +41,9 @@
         "payment_mode": null,
         "invoice_type": "Tax Invoice",
         "is_gst_invoice": true,
-        "notes": null,
+        "notes": "This is a computer-generated invoice.",
         "classification": {
-          "expense_type": "OpEx",
+          "expense_type": "CapEx",
           "ledger_category": "Miscellaneous",
           "tax_applicable": true,
           "inferred_due_date": null,
@@ -65,8 +65,8 @@
         "expected_total": 10000.0,
         "found_total": 15000.0,
         "invalid_gst_combination": false,
-        "is_duplicate": true,
-        "duplicate_of_id": 6
+        "is_duplicate": false,
+        "duplicate_of_id": null
       },
       "errors": []
     },
@@ -156,7 +156,7 @@
             "total": 1307.01
           },
           {
-            "description": "BATTERY TERMINAL SPR",
+            "description": "BT SPRAYBATTERY TERMINAL SPR",
             "hsn_sac_code": "00008708",
             "quantity": 8.0,
             "unit_price": 5.48,
@@ -170,11 +170,39 @@
             "total": 56.12
           },
           {
+            "description": "1st Free Service",
+            "hsn_sac_code": "998729",
+            "quantity": null,
+            "unit_price": 0.0,
+            "taxable_amount": 0.0,
+            "cgst_rate": 9.0,
+            "cgst_amount": 0.0,
+            "sgst_rate": 9.0,
+            "sgst_amount": 0.0,
+            "igst_rate": null,
+            "igst_amount": null,
+            "total": 0.0
+          },
+          {
+            "description": "Washing Cleaning Charges",
+            "hsn_sac_code": "998729",
+            "quantity": null,
+            "unit_price": 595.0,
+            "taxable_amount": 0.0,
+            "cgst_rate": 9.0,
+            "cgst_amount": 0.0,
+            "sgst_rate": 9.0,
+            "sgst_amount": 0.0,
+            "igst_rate": null,
+            "igst_amount": null,
+            "total": 0.0
+          },
+          {
             "description": "MISCELLANEOUS",
             "hsn_sac_code": "52021000",
             "quantity": 5.0,
             "unit_price": 104.76,
-            "taxable_amount": 523.8,
+            "taxable_amount": 0.0,
             "cgst_rate": 2.5,
             "cgst_amount": 0.0,
             "sgst_rate": 2.5,
@@ -208,7 +236,7 @@
         "payment_mode": null,
         "invoice_type": "Tax Invoice",
         "is_gst_invoice": true,
-        "notes": "Parts once Sold will not be Exchanged/taken back. All disputes Subject to Jurisdiction of Bangalore Courts Only.",
+        "notes": null,
         "classification": {
           "expense_type": "OpEx",
           "ledger_category": "Miscellaneous",
@@ -220,10 +248,8 @@
       "validations": {
         "gst_mismatch": true,
         "mismatch_details": [
-          "Line 7: CGST expected \u20b913.09, found \u20b90.00",
-          "Line 7: SGST expected \u20b913.09, found \u20b90.00",
-          "Line 8: CGST expected \u20b95.19, found \u20b910.38",
-          "Line 8: SGST expected \u20b95.19, found \u20b910.38"
+          "Line 10: CGST expected \u20b95.19, found \u20b910.38",
+          "Line 10: SGST expected \u20b95.19, found \u20b910.38"
         ],
         "missing_vendor_gstin": false,
         "missing_vendor_pan": false,
@@ -265,7 +291,7 @@
         "payment_mode": null,
         "invoice_type": "Unknown",
         "is_gst_invoice": false,
-        "notes": null,
+        "notes": "Energy Saved Is Energy Produced.",
         "classification": {
           "expense_type": "OpEx",
           "ledger_category": "Utilities",
@@ -363,21 +389,21 @@
       "filename": "99120301-Vendor-Invoice.pdf",
       "status": "success",
       "data": {
-        "vendor_name": null,
-        "vendor_address": "123 Some Street, Chennai - 600001",
+        "vendor_name": "Shree Balaji Enterprises",
+        "vendor_address": "14, Gandhi Nagar, Coimbatore - 641001, Tamil Nadu",
         "vendor_gstin": null,
         "vendor_pan": null,
-        "invoice_number": "INV-NOGST-001",
-        "invoice_date": "2025-04-20",
-        "due_date": "2025-05-20",
-        "place_of_supply": "Karnataka",
-        "buyer_name": "Elimai Technologies Pvt Ltd",
-        "buyer_gstin": "33AABCT5678R1Z2",
+        "invoice_number": "INV-SBE-2025-031",
+        "invoice_date": "2025-03-20",
+        "due_date": "2025-04-19",
+        "place_of_supply": "Tamil Nadu",
+        "buyer_name": "Nexus InfoTech Solutions Pvt Ltd",
+        "buyer_gstin": "33AABCN5678R1Z2",
         "line_items": [
           {
-            "description": "Service charges (GST charged but no GSTIN given)",
-            "hsn_sac_code": null,
-            "quantity": null,
+            "description": "Website Maintenance Charges",
+            "hsn_sac_code": "998314",
+            "quantity": 1.0,
             "unit_price": 5000.0,
             "taxable_amount": 5000.0,
             "cgst_rate": null,
@@ -399,7 +425,7 @@
         "payment_mode": null,
         "invoice_type": "Tax Invoice",
         "is_gst_invoice": true,
-        "notes": "This is a computer-generated invoice. No signature required.",
+        "notes": "Vendor has charged GST but has not provided GSTIN or PAN details. This is a computer-generated invoice.",
         "classification": {
           "expense_type": "OpEx",
           "ledger_category": "Miscellaneous",
@@ -446,7 +472,7 @@
             "hsn_sac_code": null,
             "quantity": 2.3,
             "unit_price": 330.51,
-            "taxable_amount": 897.0,
+            "taxable_amount": 760.17,
             "cgst_rate": 0.0,
             "cgst_amount": 0.0,
             "sgst_rate": 0.0,
@@ -460,7 +486,7 @@
             "hsn_sac_code": null,
             "quantity": 1.0,
             "unit_price": 122.88,
-            "taxable_amount": 137.75,
+            "taxable_amount": 116.74,
             "cgst_rate": 0.0,
             "cgst_amount": 0.0,
             "sgst_rate": 0.0,
@@ -474,7 +500,7 @@
             "hsn_sac_code": null,
             "quantity": 1.0,
             "unit_price": 54.69,
-            "taxable_amount": 66.51,
+            "taxable_amount": 52.0,
             "cgst_rate": 0.0,
             "cgst_amount": 0.0,
             "sgst_rate": 0.0,
@@ -502,7 +528,7 @@
             "hsn_sac_code": null,
             "quantity": 1.0,
             "unit_price": 186.44,
-            "taxable_amount": 209.0,
+            "taxable_amount": 177.12,
             "cgst_rate": 0.0,
             "cgst_amount": 0.0,
             "sgst_rate": 0.0,
@@ -516,7 +542,7 @@
             "hsn_sac_code": null,
             "quantity": 1.0,
             "unit_price": 423.73,
-            "taxable_amount": 475.0,
+            "taxable_amount": 402.54,
             "cgst_rate": 0.0,
             "cgst_amount": 0.0,
             "sgst_rate": 0.0,
@@ -530,7 +556,7 @@
             "hsn_sac_code": null,
             "quantity": 5.0,
             "unit_price": 93.22,
-            "taxable_amount": 550.0,
+            "taxable_amount": 466.1,
             "cgst_rate": 0.0,
             "cgst_amount": 0.0,
             "sgst_rate": 0.0,
@@ -544,7 +570,7 @@
             "hsn_sac_code": null,
             "quantity": 1.0,
             "unit_price": 694.92,
-            "taxable_amount": 820.01,
+            "taxable_amount": 694.92,
             "cgst_rate": 0.0,
             "cgst_amount": 0.0,
             "sgst_rate": 0.0,
@@ -558,7 +584,7 @@
             "hsn_sac_code": null,
             "quantity": 57.0,
             "unit_price": 1.79,
-            "taxable_amount": 120.4,
+            "taxable_amount": 102.03,
             "cgst_rate": 0.0,
             "cgst_amount": 0.0,
             "sgst_rate": 0.0,
@@ -572,7 +598,7 @@
             "hsn_sac_code": null,
             "quantity": 30.0,
             "unit_price": 2.14,
-            "taxable_amount": 71.97,
+            "taxable_amount": 61.0,
             "cgst_rate": 0.0,
             "cgst_amount": 0.0,
             "sgst_rate": 0.0,
@@ -586,7 +612,7 @@
             "hsn_sac_code": null,
             "quantity": 1.0,
             "unit_price": 10.17,
-            "taxable_amount": 11.4,
+            "taxable_amount": 9.66,
             "cgst_rate": 0.0,
             "cgst_amount": 0.0,
             "sgst_rate": 0.0,
@@ -600,7 +626,7 @@
             "hsn_sac_code": null,
             "quantity": 1.2,
             "unit_price": 100.0,
-            "taxable_amount": 127.44,
+            "taxable_amount": 108.0,
             "cgst_rate": 9.0,
             "cgst_amount": 9.72,
             "sgst_rate": 9.0,
@@ -614,7 +640,7 @@
             "hsn_sac_code": null,
             "quantity": 0.4,
             "unit_price": 400.0,
-            "taxable_amount": 188.8,
+            "taxable_amount": 160.0,
             "cgst_rate": 9.0,
             "cgst_amount": 14.4,
             "sgst_rate": 9.0,
@@ -628,7 +654,7 @@
             "hsn_sac_code": null,
             "quantity": 0.3,
             "unit_price": 400.0,
-            "taxable_amount": 127.44,
+            "taxable_amount": 108.0,
             "cgst_rate": 9.0,
             "cgst_amount": 9.72,
             "sgst_rate": 9.0,
@@ -642,7 +668,7 @@
             "hsn_sac_code": null,
             "quantity": 1.0,
             "unit_price": 770.0,
-            "taxable_amount": 817.74,
+            "taxable_amount": 693.0,
             "cgst_rate": 9.0,
             "cgst_amount": 62.37,
             "sgst_rate": 9.0,
@@ -653,16 +679,16 @@
           }
         ],
         "subtotal": 4620.46,
-        "total_cgst": null,
-        "total_sgst": null,
-        "total_igst": null,
-        "total_tax": null,
+        "total_cgst": 96.21,
+        "total_sgst": 96.21,
+        "total_igst": 515.21,
+        "total_tax": 707.63,
         "grand_total": 4620.46,
         "currency": "INR",
         "payment_mode": null,
-        "invoice_type": "Proforma",
+        "invoice_type": "Unknown",
         "is_gst_invoice": true,
-        "notes": "General service oil change oil filter suction filter Drain cap oring washers Filter washers Air filter chain setting chain spary self check head light not work uper & Dippers All light check wheel Grising throw body clean electric spray Lh mirror new mirror setting number plate proper fit both breake check breake oil change",
+        "notes": null,
         "classification": {
           "expense_type": "OpEx",
           "ledger_category": "Repairs & Maintenance",
@@ -674,18 +700,7 @@
       "validations": {
         "gst_mismatch": true,
         "mismatch_details": [
-          "Line 1: IGST expected \u20b9161.46, found \u20b9136.83",
-          "Line 2: IGST expected \u20b924.79, found \u20b921.01",
-          "Line 3: IGST expected \u20b918.62, found \u20b914.55",
-          "Line 5: IGST expected \u20b937.62, found \u20b931.88",
-          "Line 6: IGST expected \u20b985.50, found \u20b972.46",
-          "Line 7: IGST expected \u20b999.00, found \u20b983.90",
-          "Line 8: IGST expected \u20b9147.60, found \u20b9125.09",
-          "Line 9: IGST expected \u20b921.67, found \u20b918.37",
-          "Line 13: CGST expected \u20b916.99, found \u20b914.40",
-          "Line 13: SGST expected \u20b916.99, found \u20b914.40",
-          "Line 15: CGST expected \u20b973.60, found \u20b962.37",
-          "Line 15: SGST expected \u20b973.60, found \u20b962.37"
+          "Overall mismatch: expected \u20b95328.09 but found \u20b94620.46 (delta \u20b9707.63)"
         ],
         "missing_vendor_gstin": false,
         "missing_vendor_pan": true,
@@ -693,10 +708,10 @@
         "future_dated": false,
         "stale_invoice": false,
         "overdue": false,
-        "total_mismatch": false,
-        "expected_total": null,
-        "found_total": null,
-        "invalid_gst_combination": false,
+        "total_mismatch": true,
+        "expected_total": 5328.09,
+        "found_total": 4620.46,
+        "invalid_gst_combination": true,
         "is_duplicate": false,
         "duplicate_of_id": null
       },
@@ -707,7 +722,7 @@
       "status": "success",
       "data": {
         "vendor_name": "Agarwal Electronics",
-        "vendor_address": "Sunsat warehousing Pvt. Ltd., Hadbast No. 23, Village Sanpka,Tehsil Farukhnagar, District - Gurgaon, Haryana- 122503, Farukhnagar , HARYANA, India - 122503, IN-HR",
+        "vendor_address": "Sunsat warehousing Pvt. Ltd., Hadbast No. 23, Village Sanpka,Tehsil Farukhnagar, District - Gurgaon, Haryana-122503, Farukhnagar, HARYANA, India - 122503, IN-HR",
         "vendor_gstin": "06BYFPB2538E1ZW",
         "vendor_pan": "BYFPB2538E",
         "invoice_number": "FAQYUW2500052071",
@@ -718,7 +733,7 @@
         "buyer_gstin": null,
         "line_items": [
           {
-            "description": "SAMSUNG Galaxy M35 5G (DayBreak Blue, 128 GB) Warranty: 1 YEAR 1. [IMEI/Serial No: 353154433866827 ]",
+            "description": "SAMSUNG Galaxy M35 5G (DayBreak Blue, 128 GB)",
             "hsn_sac_code": "85171200",
             "quantity": 1.0,
             "unit_price": 15639.0,
@@ -730,6 +745,20 @@
             "igst_rate": 18.0,
             "igst_amount": 2385.61,
             "total": 15639.0
+          },
+          {
+            "description": "Shipping And Packaging Charges",
+            "hsn_sac_code": null,
+            "quantity": 1.0,
+            "unit_price": 0.0,
+            "taxable_amount": 0.0,
+            "cgst_rate": null,
+            "cgst_amount": null,
+            "sgst_rate": null,
+            "sgst_amount": null,
+            "igst_rate": null,
+            "igst_amount": 0.0,
+            "total": 0.0
           }
         ],
         "subtotal": 15639.0,
@@ -742,7 +771,7 @@
         "payment_mode": null,
         "invoice_type": "Tax Invoice",
         "is_gst_invoice": true,
-        "notes": null,
+        "notes": "Keep this invoice and manufacturer box for warranty purposes.",
         "classification": {
           "expense_type": "CapEx",
           "ledger_category": "Electronics",
@@ -766,8 +795,8 @@
         "expected_total": 18024.61,
         "found_total": 15639.0,
         "invalid_gst_combination": false,
-        "is_duplicate": false,
-        "duplicate_of_id": null
+        "is_duplicate": true,
+        "duplicate_of_id": 21
       },
       "errors": []
     },
@@ -776,7 +805,7 @@
       "status": "success",
       "data": {
         "vendor_name": "Konde Products &Services Private Limited",
-        "vendor_address": "Ksquare Industrial Park, Warehouse 4, Sector-01, Nashik-Mumbai Highway, Near Pushkar Mela Hotel Rahul Narkhede, Padgha, Thane, MAHARASHTRA-421101",
+        "vendor_address": "Ksquare Industrial Park, Warehouse 4, Before Padgha Toll naka Nashik-Mumbai Highway, Near Pushkar Mela Hotel Rahul Narkhede,Padgha, Thane, MAHARASHTRA-421101",
         "vendor_gstin": "27AAGCK4304E1ZV",
         "vendor_pan": null,
         "invoice_number": "I2721KO000165411",
@@ -791,7 +820,7 @@
             "hsn_sac_code": "62034990",
             "quantity": 3.0,
             "unit_price": null,
-            "taxable_amount": 2700.0,
+            "taxable_amount": null,
             "cgst_rate": null,
             "cgst_amount": null,
             "sgst_rate": null,
@@ -801,7 +830,7 @@
             "total": 8505.0
           }
         ],
-        "subtotal": 1499.0,
+        "subtotal": null,
         "total_cgst": null,
         "total_sgst": null,
         "total_igst": 405.0,
@@ -821,11 +850,8 @@
         }
       },
       "validations": {
-        "gst_mismatch": true,
-        "mismatch_details": [
-          "Overall mismatch: expected \u20b91904.00 but found \u20b98505.00 (delta \u20b96601.00)",
-          "Line 1: IGST expected \u20b9135.00, found \u20b9405.00"
-        ],
+        "gst_mismatch": false,
+        "mismatch_details": [],
         "missing_vendor_gstin": false,
         "missing_vendor_pan": true,
         "gstin_format_valid": true,
@@ -833,7 +859,7 @@
         "stale_invoice": true,
         "overdue": false,
         "total_mismatch": true,
-        "expected_total": 1499.0,
+        "expected_total": 0.0,
         "found_total": 8505.0,
         "invalid_gst_combination": false,
         "is_duplicate": true,
@@ -903,8 +929,8 @@
         "expected_total": null,
         "found_total": null,
         "invalid_gst_combination": false,
-        "is_duplicate": false,
-        "duplicate_of_id": null
+        "is_duplicate": true,
+        "duplicate_of_id": 22
       },
       "errors": []
     },
@@ -912,20 +938,20 @@
       "filename": "99320501-OldVendor-Invoice.pdf",
       "status": "success",
       "data": {
-        "vendor_name": "Old Vendor Ltd",
-        "vendor_address": "111 Past Street, Mumbai - 400001, Maharashtra",
-        "vendor_gstin": "27OLDVN1234X1Z9",
-        "vendor_pan": "OLDVN1234X",
-        "invoice_number": "INV-OLD-2022-001",
+        "vendor_name": "Prakash Office Supplies Ltd",
+        "vendor_address": "111, MG Road, Mumbai - 400001, Maharashtra",
+        "vendor_gstin": "27AABCP1234X1Z9",
+        "vendor_pan": "AABCP1234X",
+        "invoice_number": "INV-POS-2022-0117",
         "invoice_date": "2022-01-01",
         "due_date": "2022-01-31",
-        "place_of_supply": "Karnataka",
-        "buyer_name": "Elimai Technologies Pvt Ltd",
-        "buyer_gstin": "33AABCT5678R1Z2",
+        "place_of_supply": "Maharashtra",
+        "buyer_name": "Meridian Logistics Pvt Ltd",
+        "buyer_gstin": "27AABCM5678Y1Z4",
         "line_items": [
           {
-            "description": "Old service charges",
-            "hsn_sac_code": null,
+            "description": "Office Stationery & Supplies",
+            "hsn_sac_code": "482010",
             "quantity": 1.0,
             "unit_price": 4500.0,
             "taxable_amount": 4500.0,
@@ -948,7 +974,7 @@
         "payment_mode": null,
         "invoice_type": "Tax Invoice",
         "is_gst_invoice": true,
-        "notes": "This is a computer-generated invoice. No signature required.",
+        "notes": "This is a computer-generated invoice.",
         "classification": {
           "expense_type": "OpEx",
           "ledger_category": "Miscellaneous",
@@ -970,8 +996,8 @@
         "expected_total": null,
         "found_total": null,
         "invalid_gst_combination": false,
-        "is_duplicate": true,
-        "duplicate_of_id": 5
+        "is_duplicate": false,
+        "duplicate_of_id": null
       },
       "errors": []
     },
@@ -991,7 +1017,7 @@
         "buyer_gstin": null,
         "line_items": [
           {
-            "description": "Apple iPhone 15 (Green 256 GB)",
+            "description": "Apple iPhone 15 (Green 256 GB) Warranty: 1 year 1. [IMEI/Serial No: B07XVMDRZY] CGST: 9.0 % SGST/UTGST: 9.0 %",
             "hsn_sac_code": "85171300",
             "quantity": 1.0,
             "unit_price": 78999.0,
@@ -1029,7 +1055,7 @@
         "payment_mode": null,
         "invoice_type": "Tax Invoice",
         "is_gst_invoice": true,
-        "notes": "Returns Policy: At Flipkart we try to deliver perfectly each and every time. But in the off-chance that you need to return the item, please do so with the original Brand box/price tag, original packing and invoice without which it will be really difficult for us to act on your request.",
+        "notes": null,
         "classification": {
           "expense_type": "CapEx",
           "ledger_category": "Electronics",
@@ -1081,18 +1107,18 @@
             "quantity": 1.0,
             "unit_price": 75415.25,
             "taxable_amount": 75415.25,
-            "cgst_rate": null,
-            "cgst_amount": null,
-            "sgst_rate": null,
-            "sgst_amount": null,
+            "cgst_rate": 0.0,
+            "cgst_amount": 0.0,
+            "sgst_rate": 0.0,
+            "sgst_amount": 0.0,
             "igst_rate": 18.0,
             "igst_amount": 13574.75,
             "total": 88990.0
           }
         ],
         "subtotal": 75415.25,
-        "total_cgst": null,
-        "total_sgst": null,
+        "total_cgst": 0.0,
+        "total_sgst": 0.0,
         "total_igst": 13574.75,
         "total_tax": 13574.75,
         "grand_total": 88990.0,
@@ -1100,7 +1126,7 @@
         "payment_mode": null,
         "invoice_type": "Tax Invoice",
         "is_gst_invoice": true,
-        "notes": "NARRATION Batch 332, 04-06 Oct-21 ET",
+        "notes": "Batch 332, 04-06 Oct-21 ET",
         "classification": {
           "expense_type": "CapEx",
           "ledger_category": "IT Hardware",
@@ -1168,7 +1194,7 @@
             "sgst_amount": 11.16,
             "igst_rate": null,
             "igst_amount": null,
-            "total": 102.0
+            "total": 102.01
           },
           {
             "description": "FILTER HOLDER",
@@ -1182,7 +1208,7 @@
             "sgst_amount": 23.8,
             "igst_rate": null,
             "igst_amount": null,
-            "total": 312.0
+            "total": 312.01
           },
           {
             "description": "Engine flush_VST 50 ml",
@@ -1210,7 +1236,7 @@
             "sgst_amount": 34.7,
             "igst_rate": null,
             "igst_amount": null,
-            "total": 455.0
+            "total": 454.99
           },
           {
             "description": "3M CLEANING",
@@ -1381,14 +1407,14 @@
         "subtotal": 1138.12,
         "total_cgst": 28.44,
         "total_sgst": 28.44,
-        "total_igst": 0.0,
+        "total_igst": null,
         "total_tax": 56.88,
         "grand_total": 1195.0,
         "currency": "INR",
         "payment_mode": null,
         "invoice_type": "Tax Invoice",
         "is_gst_invoice": true,
-        "notes": null,
+        "notes": "Whether tax is payable under reverse charge - No",
         "classification": {
           "expense_type": "OpEx",
           "ledger_category": "Clothing & Apparel",
@@ -1420,17 +1446,88 @@
       "status": "success",
       "data": {
         "vendor_name": "West Bengal State Electricity Distribution Company Ltd.",
-        "vendor_address": "RAGHUNATHPUR CUSTOMER CARE CENTER, RAGHUNATHPUR, PURULIA, West Bengal",
+        "vendor_address": "RAGHUNATHPUR CUSTOMER CARE CENTER, RAGHUNATHPUR, PURULIA",
         "vendor_gstin": null,
         "vendor_pan": null,
         "invoice_number": "480002908261",
-        "invoice_date": null,
+        "invoice_date": "2019-08-01",
         "due_date": null,
         "place_of_supply": null,
         "buyer_name": "AJIT KUMAR CHANDRA",
         "buyer_gstin": null,
-        "line_items": [],
-        "subtotal": null,
+        "line_items": [
+          {
+            "description": "Energy Charge",
+            "hsn_sac_code": null,
+            "quantity": null,
+            "unit_price": null,
+            "taxable_amount": 10355.16,
+            "cgst_rate": null,
+            "cgst_amount": null,
+            "sgst_rate": null,
+            "sgst_amount": null,
+            "igst_rate": null,
+            "igst_amount": null,
+            "total": 10355.16
+          },
+          {
+            "description": "Fixed/Demand Charge",
+            "hsn_sac_code": null,
+            "quantity": null,
+            "unit_price": null,
+            "taxable_amount": 45.0,
+            "cgst_rate": null,
+            "cgst_amount": null,
+            "sgst_rate": null,
+            "sgst_amount": null,
+            "igst_rate": null,
+            "igst_amount": null,
+            "total": 45.0
+          },
+          {
+            "description": "Meter Rent",
+            "hsn_sac_code": null,
+            "quantity": null,
+            "unit_price": null,
+            "taxable_amount": 30.0,
+            "cgst_rate": null,
+            "cgst_amount": null,
+            "sgst_rate": null,
+            "sgst_amount": null,
+            "igst_rate": null,
+            "igst_amount": null,
+            "total": 30.0
+          },
+          {
+            "description": "MVCA Charge",
+            "hsn_sac_code": null,
+            "quantity": null,
+            "unit_price": null,
+            "taxable_amount": 310.5,
+            "cgst_rate": null,
+            "cgst_amount": null,
+            "sgst_rate": null,
+            "sgst_amount": null,
+            "igst_rate": null,
+            "igst_amount": null,
+            "total": 310.5
+          },
+          {
+            "description": "Electricity Duty",
+            "hsn_sac_code": null,
+            "quantity": null,
+            "unit_price": null,
+            "taxable_amount": 1060.36,
+            "cgst_rate": null,
+            "cgst_amount": null,
+            "sgst_rate": null,
+            "sgst_amount": null,
+            "igst_rate": null,
+            "igst_amount": null,
+            "total": 1060.36
+          }
+        ],
+        "subtotal": 11804.77,
         "total_cgst": null,
         "total_sgst": null,
         "total_igst": null,
@@ -1440,30 +1537,32 @@
         "payment_mode": null,
         "invoice_type": "Bill",
         "is_gst_invoice": false,
-        "notes": "This bill has been downloaded from WBSEDCL Mobile App, Sahayogi on 2019-08-12 17:56:42",
+        "notes": null,
         "classification": {
           "expense_type": "OpEx",
           "ledger_category": "Utilities",
           "tax_applicable": false,
-          "inferred_due_date": null,
+          "inferred_due_date": "2019-08-31",
           "missing_gstin_high_value": true
         }
       },
       "validations": {
-        "gst_mismatch": false,
-        "mismatch_details": [],
+        "gst_mismatch": true,
+        "mismatch_details": [
+          "Overall mismatch: expected \u20b911804.77 but found \u20b911562.00 (delta \u20b9242.77)"
+        ],
         "missing_vendor_gstin": false,
         "missing_vendor_pan": false,
         "gstin_format_valid": null,
         "future_dated": false,
-        "stale_invoice": false,
+        "stale_invoice": true,
         "overdue": false,
         "total_mismatch": true,
-        "expected_total": 0.0,
+        "expected_total": 11804.77,
         "found_total": 11562.0,
         "invalid_gst_combination": false,
-        "is_duplicate": false,
-        "duplicate_of_id": null
+        "is_duplicate": true,
+        "duplicate_of_id": 13
       },
       "errors": []
     },
@@ -1471,20 +1570,20 @@
       "filename": "99220401-FutureTech-Invoice.pdf",
       "status": "success",
       "data": {
-        "vendor_name": "Future Tech Pvt Ltd",
-        "vendor_address": "999 Tomorrow Lane, Bangalore - 560100, Karnataka",
-        "vendor_gstin": "29FUTUR1234X1Z5",
-        "vendor_pan": "FUTUR1234X",
-        "invoice_number": "INV-FUT-2027-001",
+        "vendor_name": "Horizon Cloud Services Pvt Ltd",
+        "vendor_address": "Plot 12, Cyber Gateway, Hyderabad - 500081, Telangana",
+        "vendor_gstin": "36AABCH7890K1Z3",
+        "vendor_pan": "AABCH7890K",
+        "invoice_number": "INV-HCS-2027-0041",
         "invoice_date": "2027-01-15",
-        "due_date": "2027-02-15",
+        "due_date": "2027-02-14",
         "place_of_supply": "Karnataka",
-        "buyer_name": "Elimai Technologies Pvt Ltd",
-        "buyer_gstin": "33AABCT5678R1Z2",
+        "buyer_name": "Pinnacle Retail Ventures Ltd",
+        "buyer_gstin": "29AABCP4567M1Z8",
         "line_items": [
           {
-            "description": "Service for the future",
-            "hsn_sac_code": null,
+            "description": "Cloud Infrastructure Licensing Fee",
+            "hsn_sac_code": "997331",
             "quantity": 1.0,
             "unit_price": 3000.0,
             "taxable_amount": 3000.0,
@@ -1507,10 +1606,10 @@
         "payment_mode": null,
         "invoice_type": "Tax Invoice",
         "is_gst_invoice": true,
-        "notes": "This is a computer-generated invoice. No signature required.",
+        "notes": "Invoice date is 15-Jan-2027. This invoice is future-dated beyond current date. This is a computer-generated invoice.",
         "classification": {
           "expense_type": "OpEx",
-          "ledger_category": "Miscellaneous",
+          "ledger_category": "Software & SaaS",
           "tax_applicable": true,
           "inferred_due_date": null,
           "missing_gstin_high_value": false
@@ -1529,8 +1628,8 @@
         "expected_total": null,
         "found_total": null,
         "invalid_gst_combination": false,
-        "is_duplicate": true,
-        "duplicate_of_id": 4
+        "is_duplicate": false,
+        "duplicate_of_id": null
       },
       "errors": []
     },
@@ -1539,7 +1638,7 @@
       "status": "success",
       "data": {
         "vendor_name": "RELIANCE RETAIL LIMITED",
-        "vendor_address": "Reliance Retail Ltd, C/O Reliance Retail Limited, Sankrail Industrial Park, Dhulapur Mouza:Bhagatipur ,JL No--7,Panchayat-Kanuda Howrah Kolkatta, WB 711313",
+        "vendor_address": "C/O Reliance Retail Limited, Sankrail Industrial Park, Dhulapur Mouza:Bhagatipur ,JL No--7,Panchayat-Kanuda Howrah Kolkatta, WB 711313",
         "vendor_gstin": "19AABCR1718E1ZM",
         "vendor_pan": null,
         "invoice_number": "D19R269100458329",
@@ -1578,10 +1677,10 @@
             "total": 0.01
           }
         ],
-        "subtotal": 33585.94,
+        "subtotal": 33585.95,
         "total_cgst": 4702.03,
         "total_sgst": 4702.03,
-        "total_igst": null,
+        "total_igst": 0.0,
         "total_tax": 9404.06,
         "grand_total": 42990.0,
         "currency": "INR",
@@ -1610,8 +1709,8 @@
         "expected_total": null,
         "found_total": null,
         "invalid_gst_combination": false,
-        "is_duplicate": false,
-        "duplicate_of_id": null
+        "is_duplicate": true,
+        "duplicate_of_id": 23
       },
       "errors": []
     },
@@ -1620,7 +1719,7 @@
       "status": "success",
       "data": {
         "vendor_name": "Ratanchand Joraji & Co",
-        "vendor_address": "Sy No. 524/1,2,3,4,6, 525/1,2,3,4,5,6, 526/3,4,5,6,527 of madivala village, and Sy no.51/1 of thatanahalli village, kasaba hobli, anekal taluk, Bangalore urban district, Bangalore, Karnataka, 562107, IN",
+        "vendor_address": "* Sy No. 524/1,2,3,4,6, 525/1,2,3,4,5,6, 526/3,4,5,6,527 of madivala village, and Sy no.51/1 of thatanahalli village, kasaba hobli, anekal taluk, Bangalore urban district Bangalore, Karnataka, 562107 IN",
         "vendor_gstin": "29AAUFR1855L1ZB",
         "vendor_pan": "AAUFR1855L",
         "invoice_number": "BLR7-4302",
@@ -1643,11 +1742,25 @@
             "igst_rate": 18.0,
             "igst_amount": 419.34,
             "total": 2749.0
+          },
+          {
+            "description": "Shipping Charges",
+            "hsn_sac_code": null,
+            "quantity": 1.0,
+            "unit_price": 33.0,
+            "taxable_amount": 0.0,
+            "cgst_rate": null,
+            "cgst_amount": null,
+            "sgst_rate": null,
+            "sgst_amount": null,
+            "igst_rate": 18.0,
+            "igst_amount": 0.0,
+            "total": 0.0
           }
         ],
         "subtotal": 2329.66,
-        "total_cgst": null,
-        "total_sgst": null,
+        "total_cgst": 0.0,
+        "total_sgst": 0.0,
         "total_igst": 419.34,
         "total_tax": 419.34,
         "grand_total": 2749.0,
@@ -1698,7 +1811,7 @@
         "buyer_gstin": null,
         "line_items": [
           {
-            "description": "Ride Fee - CRN3674955835",
+            "description": "Ride Fee",
             "hsn_sac_code": "996412",
             "quantity": null,
             "unit_price": null,
@@ -1712,7 +1825,7 @@
             "total": 119.51
           },
           {
-            "description": "Ola Convenience Fee - CRN3674955835",
+            "description": "Ola Convenience Fee",
             "hsn_sac_code": "999799",
             "quantity": null,
             "unit_price": null,
@@ -1724,20 +1837,6 @@
             "igst_rate": null,
             "igst_amount": null,
             "total": 33.58
-          },
-          {
-            "description": "Insurance premium",
-            "hsn_sac_code": null,
-            "quantity": null,
-            "unit_price": null,
-            "taxable_amount": 2.0,
-            "cgst_rate": null,
-            "cgst_amount": null,
-            "sgst_rate": null,
-            "sgst_amount": null,
-            "igst_rate": null,
-            "igst_amount": null,
-            "total": 2.0
           }
         ],
         "subtotal": 142.28,
@@ -1750,7 +1849,7 @@
         "payment_mode": null,
         "invoice_type": "Tax Invoice",
         "is_gst_invoice": true,
-        "notes": "Insurance Service is not provided by ANI Technologies Private Limited",
+        "notes": "Insurance premium \u20b92 collected separately. Ride CRN3674955835",
         "classification": {
           "expense_type": "OpEx",
           "ledger_category": "Travel & Transport",
@@ -1784,7 +1883,7 @@
         "vendor_name": "WS Retail Services Pvt. Ltd.",
         "vendor_address": "Grand center publishing, Near Bilaspur Chowk at NHS, Opp. TATA Service Center, Bilaspur, Haryana, India \u2013 122413",
         "vendor_gstin": null,
-        "vendor_pan": null,
+        "vendor_pan": "AAACW8725G",
         "invoice_number": "BIL20150470309943",
         "invoice_date": "2015-04-10",
         "due_date": null,
@@ -1860,7 +1959,7 @@
         "buyer_gstin": null,
         "line_items": [
           {
-            "description": "Cab Hire Charges",
+            "description": "Cab Hire Charges (Inclusive of applicable taxes collected on behalf of Cab operator)",
             "hsn_sac_code": "998551",
             "quantity": null,
             "unit_price": null,
@@ -1983,10 +2082,10 @@
         "buyer_gstin": null,
         "line_items": [
           {
-            "description": "SAMSUNG 80 cm (32 Inch) HD Ready LED Smart Tizen TV with Bezel-Free Design | 300+ Free Channels | PurColor | Hyper Real Picture Engine | Triple Protection | SmartThings App Support | TV Key | Connect Share (HDD) | ConnectShare (USB 2.0) Warranty: 1 Year Comprehensive Warranty on Product and 1 Year Additional on Panel",
+            "description": "SAMSUNG 80 cm (32 Inch) HD Ready LED Smart Tizen TV with Bezel-Free Design | 300+ Free Channels | PurColor | Hyper Real Picture Engine | Triple Protection | SmartThings App Support | TV Key | Connect Share (HDD) | ConnectShare (USB 2.0)",
             "hsn_sac_code": "85287215",
             "quantity": 1.0,
-            "unit_price": null,
+            "unit_price": 12490.0,
             "taxable_amount": 9335.59,
             "cgst_rate": null,
             "cgst_amount": null,
@@ -1998,8 +2097,8 @@
           }
         ],
         "subtotal": 9335.59,
-        "total_cgst": null,
-        "total_sgst": null,
+        "total_cgst": 0.0,
+        "total_sgst": 0.0,
         "total_igst": 1680.4,
         "total_tax": 1680.4,
         "grand_total": 11016.0,

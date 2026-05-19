@@ -1,6 +1,6 @@
 # AI-Powered Expense Management System
 
-A production-grade backend system for processing vendor invoice PDFs and converting them into structured, accounting-ready JSON. Designed as a take-home assessment for the Elimai.ai Internship.
+A production-grade backend system for processing vendor invoice PDFs and converting them into structured, accounting-ready JSON.
 
 ## Overview
 This system acts as the core backend for an expense management platform (similar to Ramp). It accepts batch uploads of invoice PDFs, performs robust OCR using multimodal LLMs, extracts structured intelligence, and runs comprehensive India-specific tax, date, and duplicate validations. 
@@ -15,7 +15,7 @@ This system acts as the core backend for an expense management platform (similar
   * Checks for stale invoices (older than 180 days) or future-dated anomalies.
 * **Idempotent Duplicate Detection:** Persists normalized invoice metadata using SQLite to prevent duplicate invoice processing.
 
-## Dataset & Testing (25+ Invoices)
+## Dataset(invoices) & Testing (25+ Invoices)
 The `sample_invoices` directory contains a robust dataset of **over 25 real-world invoices** compiled from various sources, including real documents manually collected from **Scribd**. 
 
 The dataset is intentionally diverse to stress-test the OCR and validation logic:
