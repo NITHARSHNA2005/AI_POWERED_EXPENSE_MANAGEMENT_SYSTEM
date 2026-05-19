@@ -24,10 +24,13 @@ The dataset is intentionally diverse to stress-test the OCR and validation logic
 - **Edge Cases:** Includes specifically gathered invoices that intentionally break math logic, miss GSTIN fields, or contain future/stale dates to prove the validation engine's accuracy.
 
 ## AI Usage & Pinpointing
-As per the assessment guidelines, AI was primarily used for brainstorming the architecture and generating boilerplate code. 
-**Where AI was used specifically for coding:**
-- `services/extraction_service.py` & `services/ocr_service.py`: AI was utilized here to construct the strict structured JSON prompt schema and handle the API integration with the Grok LLM.
-- **Necessity:** Crafting a foolproof prompt that forces an LLM to output perfect, parsable JSON without markdown wrapping or hallucinations is a highly specific prompt engineering task. AI assistance was necessary to fine-tune this schema, structure the Pydantic models correctly for the prompt, and implement resilient fallback/retry logic when the model occasionally dropped fields.
+As per the assessment guidelines, AI was primarily used for brainstorming the overall system architecture and generating some boilerplate code.
+Where AI was specifically used for coding:
+
+services/extraction_service.py and services/ocr_service.py — In these two files, AI was used to help me to write the instruction text (called a "prompt") that gets sent to the Grok AI model. This instruction tells Grok exactly what invoice fields to extract and forces it to always return the output as clean JSON.
+
+Why AI help was needed here:
+Without a carefully written instruction, the Grok model would sometimes return responses like "Sure! Here is the data..." with extra text and formatting symbols around the JSON. This breaks the code because the JSON parser cannot read it.
 
 ## Setup & Installation
 
